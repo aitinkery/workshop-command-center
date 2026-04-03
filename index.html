@@ -644,6 +644,22 @@
             text-decoration: underline;
         }
 
+        /* Template metadata styles */
+        #metadata-form {
+            transition: all 0.3s ease;
+        }
+
+        #toggle-metadata {
+            font-size: 0.875rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            transition: background-color 0.2s;
+        }
+
+        #toggle-metadata:hover {
+            background-color: rgba(14, 165, 233, 0.1);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .sidebar {
@@ -676,6 +692,14 @@
 
             .search-box {
                 min-width: auto;
+            }
+
+            #metadata-form {
+                grid-template-columns: 1fr;
+            }
+
+            #metadata-form .form-group {
+                grid-column: span 1 !important;
             }
         }
     </style>
@@ -764,7 +788,7 @@
                     <div class="card">
                         <h3 style="margin-bottom: 1rem; color: #1e3a5f;">Quick Actions</h3>
                         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-                            <button class="btn" onclick="showModal('template-modal')">
+                            <button class="btn" onclick="startNewTemplate()">
                                 <i data-lucide="plus"></i>
                                 New Template
                             </button>
@@ -789,7 +813,7 @@
                 </div>
 
                 <div style="margin-bottom: 1rem;">
-                    <button class="btn" onclick="showModal('template-modal')">
+                    <button class="btn" onclick="startNewTemplate()">
                         <i data-lucide="plus"></i>
                         New Template
                     </button>
@@ -995,6 +1019,42 @@
                     <p>Drag task cards to create custom workshop experiences.</p>
                 </div>
 
+                <!-- Template Metadata Section -->
+                <div class="card" id="template-metadata" style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="margin: 0; color: #1e3a5f;">Template Details</h3>
+                        <button type="button" id="toggle-metadata" onclick="toggleMetadata()" style="background: none; border: none; color: #0ea5e9; cursor: pointer;">
+                            <i data-lucide="chevron-up"></i> Collapse
+                        </button>
+                    </div>
+                    <div id="metadata-form" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" class="form-input" id="meta-title" placeholder="Workshop title...">
+                        </div>
+                        <div class="form-group">
+                            <label>Target Audience</label>
+                            <input type="text" class="form-input" id="meta-audience" placeholder="e.g., High school students">
+                        </div>
+                        <div class="form-group">
+                            <label>AI Tools Used</label>
+                            <input type="text" class="form-input" id="meta-tools" placeholder="e.g., Claude, ChatGPT, Canva">
+                        </div>
+                        <div class="form-group" style="grid-column: span 3;">
+                            <label>Description</label>
+                            <textarea class="form-input" id="meta-description" placeholder="Brief description of this workshop..." rows="2"></textarea>
+                        </div>
+                        <div class="form-group" style="grid-column: span 2;">
+                            <label>Materials Needed</label>
+                            <textarea class="form-input" id="meta-materials" placeholder="Laptops, worksheets, accounts..." rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Learning Objectives</label>
+                            <textarea class="form-input" id="meta-objectives" placeholder="What will participants learn?" rows="2"></textarea>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="workshop-builder">
                     <!-- Left Panel: Task Cards Library -->
                     <div class="builder-panel">
@@ -1031,6 +1091,7 @@
                         </div>
                         <div class="panel-content">
                             <div class="workshop-controls">
+                                <button class="btn" onclick="saveAsTemplate()">📋 Save as Template</button>
                                 <button class="btn" onclick="saveWorkshop()">💾 Save Workshop</button>
                                 <button class="btn btn-secondary" onclick="loadWorkshop()">📂 Load Workshop</button>
                                 <button class="btn btn-secondary" onclick="exportWorkshop()">📄 Export Plan</button>
@@ -1085,49 +1146,6 @@
     </div>
 
     <!-- Modals -->
-    <div class="modal-overlay" id="template-modal">
-        <div class="modal">
-            <h3>Create/Edit Template</h3>
-            <form id="template-form">
-                <div class="form-group">
-                    <label>Title</label>
-                    <input type="text" class="form-input" name="title" required>
-                </div>
-                <div class="form-group">
-                    <label>Description</label>
-                    <textarea class="form-input" name="description"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Duration (minutes)</label>
-                    <input type="number" class="form-input" name="duration" required>
-                </div>
-                <div class="form-group">
-                    <label>Target Audience</label>
-                    <input type="text" class="form-input" name="audience">
-                </div>
-                <div class="form-group">
-                    <label>Session Flow (one activity per line, format: "20min Activity Name")</label>
-                    <textarea class="form-input" name="flow" placeholder="20min Thought Partner&#10;20min Design Partner&#10;20min Prototype Builder"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>AI Tools Used</label>
-                    <input type="text" class="form-input" name="tools" placeholder="Claude, Flora, Replit">
-                </div>
-                <div class="form-group">
-                    <label>Materials Needed</label>
-                    <textarea class="form-input" name="materials"></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Learning Objectives</label>
-                    <textarea class="form-input" name="objectives"></textarea>
-                </div>
-                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-                    <button type="submit" class="btn">Save Template</button>
-                    <button type="button" class="btn btn-secondary" onclick="hideModal('template-modal')">Cancel</button>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <div class="modal-overlay" id="event-modal">
         <div class="modal">
@@ -1270,22 +1288,19 @@
 
     <div class="modal-overlay" id="save-workshop-modal">
         <div class="modal">
-            <h3>Save Workshop</h3>
+            <h3>Save Workshop Instance</h3>
+            <p style="color: #64748b; margin-bottom: 1rem;">Save this specific workshop configuration for reuse. This is different from saving as a template.</p>
             <form id="save-workshop-form">
                 <div class="form-group">
-                    <label>Workshop Name</label>
-                    <input type="text" class="form-input" name="name" required placeholder="e.g., AI Introduction for High School">
+                    <label>Workshop Instance Name</label>
+                    <input type="text" class="form-input" name="name" required placeholder="e.g., AI Introduction - Lincoln High School March 2024">
                 </div>
                 <div class="form-group">
-                    <label>Target Audience</label>
-                    <input type="text" class="form-input" name="audience" placeholder="e.g., High school students, Teachers">
-                </div>
-                <div class="form-group">
-                    <label>Description (Optional)</label>
-                    <textarea class="form-input" name="description" placeholder="Brief description of this workshop..."></textarea>
+                    <label>Notes (Optional)</label>
+                    <textarea class="form-input" name="description" placeholder="Any specific notes about this workshop instance..."></textarea>
                 </div>
                 <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
-                    <button type="submit" class="btn">Save Workshop</button>
+                    <button type="submit" class="btn">Save Workshop Instance</button>
                     <button type="button" class="btn btn-secondary" onclick="hideModal('save-workshop-modal')">Cancel</button>
                 </div>
             </form>
@@ -1862,14 +1877,14 @@
                     <h3 style="margin-bottom: 0.5rem; color: #1e3a5f;">${template.title}</h3>
                     <p style="color: #64748b; margin-bottom: 1rem;">${template.description}</p>
                     <div style="margin-bottom: 1rem;">
-                        <span class="tag">${template.duration} minutes</span>
+                        <span class="tag">${template.duration || calculateTemplateDuration(template)} minutes</span>
                         <span class="tag">${template.audience}</span>
                     </div>
                     <div style="margin-bottom: 1rem;">
                         <strong>Flow:</strong>
-                        <ul style="margin-top: 0.5rem;">
-                            ${template.flow.map(step => `<li>${step}</li>`).join('')}
-                        </ul>
+                        <div style="margin-top: 0.5rem;">
+                            ${renderTemplateFlow(template.flow)}
+                        </div>
                     </div>
                     <div style="margin-bottom: 1rem;">
                         <strong>Tools:</strong> ${Array.isArray(template.tools) ? template.tools.join(', ') : template.tools}
@@ -1881,22 +1896,67 @@
                     </div>
                 </div>
             `).join('');
+            
+            // Re-initialize Lucide icons for the new content
+            lucide.createIcons();
+        }
+
+        function renderTemplateFlow(flow) {
+            if (!flow || !Array.isArray(flow)) return '<ul><li>No activities defined</li></ul>';
+            
+            // Check if flow contains activity objects (new format) or strings (old format)
+            const firstItem = flow[0];
+            if (typeof firstItem === 'string') {
+                // Old format - display as simple list
+                return `<ul>${flow.map(step => `<li>${step}</li>`).join('')}</ul>`;
+            } else {
+                // New format - display as activity cards
+                return `<div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                    ${flow.map(activity => {
+                        const categoryClass = `category-${activity.category.toLowerCase().replace(/[^a-z]/g, '-')}`;
+                        return `
+                            <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; background: #f8fafc; border-radius: 0.375rem;">
+                                <span class="timeline-duration" style="margin: 0;">${activity.duration}</span>
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 500; margin-bottom: 0.25rem;">${activity.name}</div>
+                                    <span class="task-card-category ${categoryClass}" style="font-size: 0.65rem;">${activity.category}</span>
+                                </div>
+                                <a href="${activity.link}" target="_blank" style="color: #0ea5e9; text-decoration: none;" title="Open Resource">
+                                    <i data-lucide="external-link" style="width: 16px; height: 16px;"></i>
+                                </a>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>`;
+            }
+        }
+
+        function calculateTemplateDuration(template) {
+            if (template.duration) return template.duration;
+            
+            if (!template.flow || !Array.isArray(template.flow)) return 0;
+            
+            let totalMinutes = 0;
+            template.flow.forEach(item => {
+                if (typeof item === 'string') {
+                    // Old format - try to extract duration from string
+                    const match = item.match(/(\d+)\s*min/);
+                    if (match) totalMinutes += parseInt(match[1]);
+                } else if (item.duration) {
+                    // New format - extract from activity object
+                    totalMinutes += extractDurationMinutes(item.duration);
+                }
+            });
+            
+            return totalMinutes || 0;
         }
 
         function cloneTemplate(id) {
             const templates = getData(STORAGE_KEYS.templates);
             const template = templates.find(t => t.id === id);
             if (template) {
-                const newTemplate = {
-                    ...template,
-                    id: generateId(),
-                    title: template.title + ' (Copy)',
-                    version: 1,
-                    created: new Date().toISOString()
-                };
-                templates.push(newTemplate);
-                setData(STORAGE_KEYS.templates, templates);
-                loadTemplates();
+                loadTemplateIntoBuilder(template, true); // true = clone mode
+                switchView('workshop-builder');
             }
         }
 
@@ -1904,21 +1964,57 @@
             const templates = getData(STORAGE_KEYS.templates);
             const template = templates.find(t => t.id === id);
             if (template) {
-                // Populate form with template data
-                const form = document.getElementById('template-form');
-                form.title.value = template.title;
-                form.description.value = template.description;
-                form.duration.value = template.duration;
-                form.audience.value = template.audience;
-                form.flow.value = Array.isArray(template.flow) ? template.flow.join('\n') : template.flow;
-                form.tools.value = Array.isArray(template.tools) ? template.tools.join(', ') : template.tools;
-                form.materials.value = template.materials;
-                form.objectives.value = template.objectives;
-                
-                // Set edit mode
-                form.setAttribute('data-edit-id', id);
-                showModal('template-modal');
+                loadTemplateIntoBuilder(template, false, id); // false = edit mode
+                switchView('workshop-builder');
             }
+        }
+
+        function loadTemplateIntoBuilder(template, isClone = false, editId = null) {
+            // Clear current workshop
+            currentWorkshop = [];
+            
+            // Load metadata
+            document.getElementById('meta-title').value = isClone ? template.title + ' (Copy)' : template.title;
+            document.getElementById('meta-description').value = template.description || '';
+            document.getElementById('meta-audience').value = template.audience || '';
+            document.getElementById('meta-tools').value = Array.isArray(template.tools) ? template.tools.join(', ') : (template.tools || '');
+            document.getElementById('meta-materials').value = template.materials || '';
+            document.getElementById('meta-objectives').value = template.objectives || '';
+            
+            // Load activities
+            if (template.flow && Array.isArray(template.flow)) {
+                template.flow.forEach(item => {
+                    if (typeof item === 'object' && item.name) {
+                        // New format - load activities directly
+                        currentWorkshop.push({
+                            ...item,
+                            workshopId: generateId()
+                        });
+                    } else if (typeof item === 'string') {
+                        // Old format - try to match with task cards
+                        const matchedCard = TASK_CARDS.find(card => 
+                            item.toLowerCase().includes(card.name.toLowerCase()) ||
+                            card.name.toLowerCase().includes(item.toLowerCase())
+                        );
+                        
+                        if (matchedCard) {
+                            currentWorkshop.push({
+                                ...matchedCard,
+                                workshopId: generateId()
+                            });
+                        }
+                    }
+                });
+            }
+            
+            // Set edit mode if editing
+            if (editId && !isClone) {
+                document.getElementById('workshop-builder').setAttribute('data-edit-template-id', editId);
+            } else {
+                document.getElementById('workshop-builder').removeAttribute('data-edit-template-id');
+            }
+            
+            updateWorkshopDisplay();
         }
 
         function deleteTemplate(id) {
@@ -2275,9 +2371,125 @@
         // Workshop Builder Functions
         let currentWorkshop = [];
 
+        function startNewTemplate() {
+            // Clear current workshop and metadata
+            currentWorkshop = [];
+            clearMetadata();
+            
+            // Remove any edit mode
+            document.getElementById('workshop-builder').removeAttribute('data-edit-template-id');
+            
+            // Navigate to Workshop Builder
+            switchView('workshop-builder');
+        }
+
+        function clearMetadata() {
+            document.getElementById('meta-title').value = '';
+            document.getElementById('meta-description').value = '';
+            document.getElementById('meta-audience').value = '';
+            document.getElementById('meta-tools').value = '';
+            document.getElementById('meta-materials').value = '';
+            document.getElementById('meta-objectives').value = '';
+        }
+
+        function toggleMetadata() {
+            const form = document.getElementById('metadata-form');
+            const button = document.getElementById('toggle-metadata');
+            const icon = button.querySelector('i');
+            
+            if (form.style.display === 'none') {
+                form.style.display = 'grid';
+                button.innerHTML = '<i data-lucide="chevron-up"></i> Collapse';
+            } else {
+                form.style.display = 'none';
+                button.innerHTML = '<i data-lucide="chevron-down"></i> Expand';
+            }
+            lucide.createIcons();
+        }
+
+        function saveAsTemplate() {
+            const title = document.getElementById('meta-title').value.trim();
+            const description = document.getElementById('meta-description').value.trim();
+            const audience = document.getElementById('meta-audience').value.trim();
+            const tools = document.getElementById('meta-tools').value.trim();
+            const materials = document.getElementById('meta-materials').value.trim();
+            const objectives = document.getElementById('meta-objectives').value.trim();
+            
+            if (!title) {
+                alert('Please enter a title for your template.');
+                return;
+            }
+            
+            if (currentWorkshop.length === 0) {
+                alert('Please add some activities to your template first.');
+                return;
+            }
+
+            const templates = getData(STORAGE_KEYS.templates);
+            const editId = document.getElementById('workshop-builder').getAttribute('data-edit-template-id');
+            
+            // Calculate total duration from activities
+            let totalMinutes = 0;
+            currentWorkshop.forEach(item => {
+                totalMinutes += extractDurationMinutes(item.duration);
+            });
+            
+            // Create template with activity objects
+            const template = {
+                id: editId || generateId(),
+                title: title,
+                description: description,
+                duration: totalMinutes,
+                audience: audience,
+                flow: currentWorkshop.map(activity => ({
+                    name: activity.name,
+                    category: activity.category,
+                    categoryName: activity.category,
+                    duration: activity.duration,
+                    description: activity.description,
+                    link: activity.link,
+                    type: activity.type,
+                    audience: activity.audience
+                })),
+                tools: tools.split(',').map(s => s.trim()).filter(s => s),
+                materials: materials,
+                objectives: objectives,
+                version: 1,
+                created: new Date().toISOString()
+            };
+            
+            if (editId) {
+                // Update existing template
+                const index = templates.findIndex(t => t.id === editId);
+                if (index !== -1) {
+                    templates[index] = template;
+                }
+                document.getElementById('workshop-builder').removeAttribute('data-edit-template-id');
+            } else {
+                // Add new template
+                templates.push(template);
+            }
+            
+            setData(STORAGE_KEYS.templates, templates);
+            
+            // Success message and navigate back
+            alert(`Template "${template.title}" saved successfully!`);
+            switchView('templates');
+        }
+
         function loadWorkshopBuilder() {
             loadBuilderCards();
             updateWorkshopDisplay();
+            
+            // Initialize metadata form state
+            const form = document.getElementById('metadata-form');
+            const button = document.getElementById('toggle-metadata');
+            if (form && button) {
+                // Show metadata form by default
+                form.style.display = 'grid';
+                button.innerHTML = '<i data-lucide="chevron-up"></i> Collapse';
+                lucide.createIcons();
+            }
         }
 
         function loadBuilderCards() {
@@ -2463,12 +2675,24 @@
         }
 
         function clearWorkshop() {
-            if (currentWorkshop.length === 0) return;
+            if (currentWorkshop.length === 0 && !hasMetadata()) return;
             
-            if (confirm('Are you sure you want to clear the entire workshop?')) {
+            if (confirm('Are you sure you want to clear the entire workshop and metadata?')) {
                 currentWorkshop = [];
+                clearMetadata();
+                // Remove edit mode
+                document.getElementById('workshop-builder').removeAttribute('data-edit-template-id');
                 updateWorkshopDisplay();
             }
+        }
+
+        function hasMetadata() {
+            return document.getElementById('meta-title').value.trim() ||
+                   document.getElementById('meta-description').value.trim() ||
+                   document.getElementById('meta-audience').value.trim() ||
+                   document.getElementById('meta-tools').value.trim() ||
+                   document.getElementById('meta-materials').value.trim() ||
+                   document.getElementById('meta-objectives').value.trim();
         }
 
         function saveWorkshop() {
@@ -2557,57 +2781,36 @@
             const formData = new FormData(e.target);
             const workshops = getData(STORAGE_KEYS.workshops);
             
+            // Get metadata from inline form
+            const title = document.getElementById('meta-title').value.trim();
+            const audience = document.getElementById('meta-audience').value.trim();
+            const description = document.getElementById('meta-description').value.trim();
+            const tools = document.getElementById('meta-tools').value.trim();
+            const materials = document.getElementById('meta-materials').value.trim();
+            const objectives = document.getElementById('meta-objectives').value.trim();
+            
             const workshop = {
                 id: generateId(),
                 name: formData.get('name'),
-                audience: formData.get('audience'),
-                description: formData.get('description'),
+                title: title, // Include template-style metadata
+                audience: audience,
+                description: description,
+                tools: tools.split(',').map(s => s.trim()).filter(s => s),
+                materials: materials,
+                objectives: objectives,
                 activities: [...currentWorkshop],
                 totalMinutes: currentWorkshop.reduce((total, item) => total + extractDurationMinutes(item.duration), 0),
+                notes: formData.get('description'), // Instance-specific notes
                 created: new Date().toISOString()
             };
             
             workshops.push(workshop);
             setData(STORAGE_KEYS.workshops, workshops);
             hideModal('save-workshop-modal');
-            alert(`Workshop "${workshop.name}" saved successfully!`);
+            alert(`Workshop instance "${workshop.name}" saved successfully!`);
         });
 
         // Form handlers
-        document.getElementById('template-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const formData = new FormData(e.target);
-            const templates = getData(STORAGE_KEYS.templates);
-            
-            const template = {
-                id: e.target.getAttribute('data-edit-id') || generateId(),
-                title: formData.get('title'),
-                description: formData.get('description'),
-                duration: parseInt(formData.get('duration')),
-                audience: formData.get('audience'),
-                flow: formData.get('flow').split('\n').filter(s => s.trim()),
-                tools: formData.get('tools').split(',').map(s => s.trim()),
-                materials: formData.get('materials'),
-                objectives: formData.get('objectives'),
-                version: 1,
-                created: new Date().toISOString()
-            };
-            
-            if (e.target.getAttribute('data-edit-id')) {
-                // Update existing
-                const index = templates.findIndex(t => t.id === template.id);
-                templates[index] = template;
-                e.target.removeAttribute('data-edit-id');
-            } else {
-                // Add new
-                templates.push(template);
-            }
-            
-            setData(STORAGE_KEYS.templates, templates);
-            hideModal('template-modal');
-            loadTemplates();
-        });
-
         document.getElementById('event-form').addEventListener('submit', function(e) {
             e.preventDefault();
             const formData = new FormData(e.target);
