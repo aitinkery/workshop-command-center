@@ -365,6 +365,285 @@
             margin: 1rem 0;
         }
 
+        /* Task Cards Styles */
+        .task-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .task-card.dragging {
+            opacity: 0.5;
+            transform: rotate(5deg);
+        }
+
+        .task-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .task-card-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+            line-height: 1.3;
+        }
+
+        .task-card-category {
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        /* Category colors */
+        .category-learn-about-ai { background-color: #dbeafe; color: #1e40af; }
+        .category-use-ai { background-color: #dcfce7; color: #166534; }
+        .category-create-with-ai { background-color: #ede9fe; color: #7c2d12; }
+        .category-learn-teach-with-ai { background-color: #fed7aa; color: #c2410c; }
+        .category-shape-ai { background-color: #ccfbf1; color: #065f46; }
+        .category-critique-ai { background-color: #fecaca; color: #991b1b; }
+
+        .task-card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-card-description {
+            color: #64748b;
+            font-size: 0.875rem;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+        }
+
+        .task-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .filter-group label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #374151;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .filter-select {
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            background: white;
+            font-size: 0.875rem;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        /* Workshop Builder Styles */
+        .workshop-builder {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            height: calc(100vh - 8rem);
+        }
+
+        .builder-panel {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            background: #f8fafc;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .compact-task-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            cursor: grab;
+            transition: all 0.2s;
+        }
+
+        .compact-task-card:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .compact-task-card.dragging {
+            opacity: 0.5;
+            transform: rotate(3deg);
+        }
+
+        .compact-task-card h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #1e293b;
+        }
+
+        .compact-task-card .meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Workshop Timeline */
+        .workshop-timeline {
+            background: #fafafa;
+            min-height: 400px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.5rem;
+            position: relative;
+        }
+
+        .workshop-timeline.drag-over {
+            background: #f0f9ff;
+            border-color: #0ea5e9;
+        }
+
+        .timeline-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+            cursor: grab;
+        }
+
+        .timeline-item:active {
+            cursor: grabbing;
+        }
+
+        .timeline-item .remove-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timeline-duration {
+            display: inline-block;
+            background: #0ea5e9;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .workshop-summary {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .empty-timeline {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 200px;
+            color: #94a3b8;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        .workshop-controls {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal for task details */
+        .task-detail-modal .modal {
+            max-width: 800px;
+        }
+
+        .task-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #0ea5e9;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .task-link:hover {
+            text-decoration: underline;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .sidebar {
@@ -383,6 +662,20 @@
 
             .kanban {
                 grid-template-columns: 1fr;
+            }
+
+            .workshop-builder {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .filters {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .search-box {
+                min-width: auto;
             }
         }
     </style>
@@ -416,6 +709,14 @@
                 <button class="nav-item" data-view="collaborators">
                     <i data-lucide="users"></i>
                     Collaborators
+                </button>
+                <button class="nav-item" data-view="task-cards">
+                    🃏
+                    Task Cards
+                </button>
+                <button class="nav-item" data-view="workshop-builder">
+                    🔨
+                    Workshop Builder
                 </button>
                 <button class="nav-item" data-view="settings">
                     <i data-lucide="settings"></i>
@@ -637,6 +938,127 @@
                 </div>
             </div>
 
+            <!-- Task Cards -->
+            <div class="view" id="task-cards">
+                <div class="header">
+                    <h2>Task Cards Library</h2>
+                    <p>Browse and explore AI workshop activities from our curated collection.</p>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group search-box">
+                        <label>Search Activities</label>
+                        <input type="text" class="form-input" id="task-search" placeholder="Search by name or description...">
+                    </div>
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select class="filter-select" id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Learn About AI">Learn About AI</option>
+                            <option value="Use AI">Use AI</option>
+                            <option value="Create With AI">Create With AI</option>
+                            <option value="Learn/Teach With AI">Learn/Teach With AI</option>
+                            <option value="Shape AI">Shape AI</option>
+                            <option value="Critique AI">Critique AI</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Audience</label>
+                        <select class="filter-select" id="audience-filter">
+                            <option value="">All Audiences</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Student">Student</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Type</label>
+                        <select class="filter-select" id="type-filter">
+                            <option value="">All Types</option>
+                            <option value="Task Card">Task Card</option>
+                            <option value="Slide Deck">Slide Deck</option>
+                            <option value="Resource Guide">Resource Guide</option>
+                            <option value="Facilitator Instructions">Facilitator Instructions</option>
+                            <option value="Image">Image</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card-grid" id="task-cards-grid">
+                    <!-- Task cards will be dynamically populated here -->
+                </div>
+            </div>
+
+            <!-- Workshop Builder -->
+            <div class="view" id="workshop-builder">
+                <div class="header">
+                    <h2>Workshop Builder</h2>
+                    <p>Drag task cards to create custom workshop experiences.</p>
+                </div>
+
+                <div class="workshop-builder">
+                    <!-- Left Panel: Task Cards Library -->
+                    <div class="builder-panel">
+                        <div class="panel-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Task Cards Library</span>
+                                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                    <select class="filter-select" id="builder-category-filter" style="font-size: 0.75rem; padding: 0.25rem;">
+                                        <option value="">All Categories</option>
+                                        <option value="Learn About AI">Learn About AI</option>
+                                        <option value="Use AI">Use AI</option>
+                                        <option value="Create With AI">Create With AI</option>
+                                        <option value="Learn/Teach With AI">Learn/Teach</option>
+                                        <option value="Shape AI">Shape AI</option>
+                                        <option value="Critique AI">Critique AI</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-content" id="builder-cards-panel">
+                            <!-- Compact task cards will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Workshop Timeline -->
+                    <div class="builder-panel">
+                        <div class="panel-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Workshop Timeline</span>
+                                <div id="workshop-total-duration" style="font-size: 0.875rem; color: #64748b;">
+                                    Total: 0 minutes
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-content">
+                            <div class="workshop-controls">
+                                <button class="btn" onclick="saveWorkshop()">💾 Save Workshop</button>
+                                <button class="btn btn-secondary" onclick="loadWorkshop()">📂 Load Workshop</button>
+                                <button class="btn btn-secondary" onclick="exportWorkshop()">📄 Export Plan</button>
+                                <button class="btn btn-warning" onclick="clearWorkshop()">🗑️ Clear All</button>
+                            </div>
+                            
+                            <div class="workshop-summary" id="workshop-summary" style="display: none;">
+                                <strong>Workshop Summary</strong>
+                                <div id="workshop-summary-content"></div>
+                            </div>
+
+                            <div class="workshop-timeline" id="workshop-timeline" 
+                                 ondrop="handleTimelineDrop(event)" 
+                                 ondragover="handleTimelineDragOver(event)"
+                                 ondragleave="handleTimelineDragLeave(event)">
+                                <div class="empty-timeline" id="empty-timeline">
+                                    <div>
+                                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🔨</div>
+                                        <div>Drag task cards here to build your workshop</div>
+                                        <div style="font-size: 0.75rem; margin-top: 0.25rem;">Cards will stack vertically as a timeline</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Settings -->
             <div class="view" id="settings">
                 <div class="header">
@@ -832,6 +1254,44 @@
         </div>
     </div>
 
+    <div class="modal-overlay task-detail-modal" id="task-detail-modal">
+        <div class="modal">
+            <h3 id="task-detail-title"></h3>
+            <div id="task-detail-content"></div>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: space-between;">
+                <a id="task-detail-link" class="task-link" target="_blank">
+                    <i data-lucide="external-link"></i>
+                    Open Google Doc
+                </a>
+                <button type="button" class="btn btn-secondary" onclick="hideModal('task-detail-modal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="save-workshop-modal">
+        <div class="modal">
+            <h3>Save Workshop</h3>
+            <form id="save-workshop-form">
+                <div class="form-group">
+                    <label>Workshop Name</label>
+                    <input type="text" class="form-input" name="name" required placeholder="e.g., AI Introduction for High School">
+                </div>
+                <div class="form-group">
+                    <label>Target Audience</label>
+                    <input type="text" class="form-input" name="audience" placeholder="e.g., High school students, Teachers">
+                </div>
+                <div class="form-group">
+                    <label>Description (Optional)</label>
+                    <textarea class="form-input" name="description" placeholder="Brief description of this workshop..."></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Save Workshop</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('save-workshop-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <script>
         // Initialize Lucide icons
         lucide.createIcons();
@@ -843,8 +1303,273 @@
             feedback: 'wcc_feedback',
             collaborators: 'wcc_collaborators',
             tasks: 'wcc_tasks',
-            iterations: 'wcc_iterations'
+            iterations: 'wcc_iterations',
+            workshops: 'wcc_workshops'
         };
+
+        // Task Cards Data
+        const TASK_CARDS = [
+            {
+                id: 'task1',
+                name: 'Build-a-Bot',
+                category: 'Create With AI',
+                type: 'Task Card',
+                duration: '45 min',
+                audience: ['Teacher'],
+                description: 'Create a custom chatbot using bot101.app',
+                link: 'https://docs.google.com/document/u/0/d/15v_Dk8dOMQzPIRnj9ft5Ihjyf3X2j5H3RVdmFYALePg/edit'
+            },
+            {
+                id: 'task2',
+                name: 'Learning Math with AI',
+                category: 'Learn/Teach With AI',
+                type: 'Task Card',
+                duration: '20 min - 1 hour',
+                audience: ['Student'],
+                description: 'Experience learning math with the help of an LLM',
+                link: 'https://docs.google.com/document/d/1i8BPY3XOkEUNViFEZzXt19EinpntNhFuphSQhWFzSBE/edit'
+            },
+            {
+                id: 'task3',
+                name: 'Creativity in the Age of AI',
+                category: 'Create With AI',
+                type: 'Facilitator Instructions',
+                duration: '1-2 hours',
+                audience: ['Teacher', 'Student'],
+                description: 'Read and discuss three articles about creativity and AI from Stanford d.school',
+                link: 'https://docs.google.com/document/d/1HVtq9IDamGjF_djwOBUkVRTbosBMsZ0dO1rtL7nzzds/edit'
+            },
+            {
+                id: 'task4',
+                name: 'Gradiants',
+                category: 'Learn/Teach With AI',
+                type: 'Slide Deck',
+                duration: '30 min - 1 hour',
+                audience: ['Teacher'],
+                description: 'Map what aspects of work should/can use AI',
+                link: 'https://docs.google.com/presentation/d/1vTRPwDi5aCvmXgigBTn5RVBR2PpVrCj4zp0y-JLJF9k/edit'
+            },
+            {
+                id: 'task5',
+                name: 'Teachable Machine: Pose Model',
+                category: 'Shape AI',
+                type: 'Task Card',
+                duration: '30 min',
+                audience: ['Student'],
+                description: 'Hands-on experience with training your own AI model',
+                link: 'https://docs.google.com/document/d/1Z0sdRHZBtllmfec2Rc9B1sH6ujNJHqyH/edit'
+            },
+            {
+                id: 'task6',
+                name: 'Prompting Without a Keyboard',
+                category: 'Use AI',
+                type: 'Task Card',
+                duration: '30 min',
+                audience: ['Student'],
+                description: 'Explore voice-based prompting using any available voice interface',
+                link: 'https://docs.google.com/document/d/1P596JWnkat5OqR4p9QdOCX7TKfxj_YpE/edit'
+            },
+            {
+                id: 'task7',
+                name: 'AI Game Creator',
+                category: 'Create With AI',
+                type: 'Task Card',
+                duration: '30 min - 1 hour',
+                audience: ['Student'],
+                description: 'AI-powered game creation using platforms like Rosebud AI',
+                link: 'https://docs.google.com/document/d/1a_45vs8vzJDisMhxZpb9EHdOZ3vvFig7/edit'
+            },
+            {
+                id: 'task8',
+                name: 'AI or Not? (Virtual)',
+                category: 'Learn About AI',
+                type: 'Slide Deck',
+                duration: '15-30 min',
+                audience: ['Teacher', 'Student'],
+                description: 'Sort cards into AI or Not and generalize a rule',
+                link: 'https://docs.google.com/presentation/d/1hRJXgnh4A2h003EzyXEMq6ne5S9xsBL0Y-NiAZM4alw/edit'
+            },
+            {
+                id: 'task9',
+                name: 'Prompting Lab',
+                category: 'Use AI',
+                type: 'Slide Deck',
+                duration: '30 min',
+                audience: ['Teacher', 'Student'],
+                description: 'Experiment with structured, conversational, and meta prompting strategies',
+                link: 'https://docs.google.com/presentation/d/1_nbaYNLJSqbGPBrjW0q3z9JOjqdau7-caVzaynM-mOg/edit'
+            },
+            {
+                id: 'task10',
+                name: 'More than GenAI',
+                category: 'Learn About AI',
+                type: 'Slide Deck',
+                duration: '1 hour',
+                audience: ['Teacher', 'Student'],
+                description: 'Sort AIs into groups; Build your own classifier',
+                link: 'https://docs.google.com/presentation/d/1mKF_PJEbVEqcxUG4_wuSqyMatc1wAqsCFD6G7aqYrD8/edit'
+            },
+            {
+                id: 'task11',
+                name: 'LLM Learning Modes',
+                category: 'Learn/Teach With AI',
+                type: 'Slide Deck',
+                duration: '30 min - 1 hour',
+                audience: ['Teacher'],
+                description: 'Compare normal mode to learning mode across LLMs',
+                link: 'https://docs.google.com/presentation/d/1e7bQQ_TdcncLjkYlr7M1YBXwuocTho-28--SIPd37ok/edit'
+            },
+            {
+                id: 'task12',
+                name: 'The Bookshelf - Critical AI Literacy Library',
+                category: 'Learn/Teach With AI',
+                type: 'Resource Guide',
+                duration: 'N/A',
+                audience: ['Teacher'],
+                description: 'Curated book collection on AI and society',
+                link: 'https://docs.google.com/document/u/0/d/1PvyxI9k7TfIvzp2nY5yDD5gKJsXQ-QLMccRiYT6MYFk/edit'
+            },
+            {
+                id: 'task13',
+                name: 'Instructional Materials GenAI',
+                category: 'Learn/Teach With AI',
+                type: 'Task Card',
+                duration: '45 min - 1 hour',
+                audience: ['Teacher'],
+                description: 'Create an instructional material to meet a learning objective',
+                link: 'https://docs.google.com/document/d/1SsPuM45IlhBzIP8HeDfja2prgEYZhaWV2M7cLgpHTHw/edit'
+            },
+            {
+                id: 'task14',
+                name: 'Quickdraw',
+                category: 'Learn About AI',
+                type: 'Activity',
+                duration: 'N/A',
+                audience: ['Student'],
+                description: 'Sketch doodles while a neural network tries to guess what you\'re drawing',
+                link: 'https://drive.google.com/file/d/1plLvNv7_amjyMSEpEbpvwtZmQecaYK0K/view'
+            },
+            {
+                id: 'task15',
+                name: 'Working Groups Facilitator Guide',
+                category: 'Use AI',
+                type: 'Resource Guide',
+                duration: 'N/A',
+                audience: ['Teacher'],
+                description: 'Facilitation guide for running multi-session working groups',
+                link: 'https://docs.google.com/document/u/0/d/1CMUrShHJ8d91PNdwRuuc5-K1PkDtydIGDnFKz3LJrOY/edit'
+            },
+            {
+                id: 'task16',
+                name: 'AI + Education Resource Repository',
+                category: 'Learn About AI',
+                type: 'Resource Collection',
+                duration: 'N/A',
+                audience: ['Teacher'],
+                description: 'Explore curated research and frameworks on AI in education',
+                link: 'https://docs.google.com/document/d/1WpvoOuOQHQEHU7gGiQCAyFQiJP0l173DPWMmukg1AcE/edit'
+            },
+            {
+                id: 'task17',
+                name: 'Curiosity Boards - Resource Guide',
+                category: 'Learn/Teach With AI',
+                type: 'Resource Guide',
+                duration: 'N/A',
+                audience: ['Teacher'],
+                description: 'Visual interactive installations for AI exploration',
+                link: 'https://docs.google.com/document/u/0/d/1cibLKLnawCDsUFNLYMwE0_vcqu78VBYc5sNy0x1jaLM/edit'
+            },
+            {
+                id: 'task18',
+                name: 'Prompting Environmental Impact',
+                category: 'Shape AI',
+                type: 'Task Card',
+                duration: '30 min',
+                audience: ['Student'],
+                description: 'Practice structuring and revising prompts for environmental efficiency',
+                link: 'https://docs.google.com/document/d/1TZT-0s6SUqeAyaGb6Xrh74XAdlhF2bFF_rSO04xoP5g/edit'
+            },
+            {
+                id: 'task19',
+                name: 'Deep Research',
+                category: 'Use AI',
+                type: 'Image',
+                duration: '15 min - 1 hour',
+                audience: ['Teacher', 'Student'],
+                description: 'Use the Deep Research functionality in ChatGPT',
+                link: 'https://drive.google.com/file/d/1UlhX-aRDbQsXZEkT1z8Y-EFZDPSXunlt/view'
+            },
+            {
+                id: 'task20',
+                name: 'Brainstorming AI Use Cases',
+                category: 'Learn/Teach With AI',
+                type: 'Slide Deck',
+                duration: '15 min - 1 hour',
+                audience: ['Teacher', 'Student'],
+                description: 'Brainstorm AI use cases by role/context; Risk vs Reward Map',
+                link: 'https://docs.google.com/presentation/d/1y9KGDG_kqMfMZwz9ijh_DlMOjxBtMEy2B49j9UXqx8c/edit'
+            },
+            {
+                id: 'task21',
+                name: 'Vibe Code a Website',
+                category: 'Create With AI',
+                type: 'Task Card',
+                duration: '30 min - 1 hour',
+                audience: ['Teacher'],
+                description: 'Step-by-step guide to deploy a vibe coded tool',
+                link: 'https://docs.google.com/document/d/1Kl3G3DP1_7Gl5HpMl_5QrXallxb9sKoBz2I3qaySpbA/edit'
+            },
+            {
+                id: 'task22',
+                name: 'Feedback & Assessments with AI',
+                category: 'Learn/Teach With AI',
+                type: 'Slide Deck',
+                duration: '30 min - 1 hour',
+                audience: ['Teacher'],
+                description: 'Set up ChatGPT to provide feedback on student work',
+                link: 'https://docs.google.com/presentation/d/1Mz0jUSYyeK3OunjA3TG53cH9dRe4NpCapcxNAAf1CtM/edit'
+            },
+            {
+                id: 'task23',
+                name: 'Literature Review Strategy with GenAI',
+                category: 'Use AI',
+                type: 'Task Card',
+                duration: '15 min',
+                audience: ['Student'],
+                description: 'Use AI to assist with the literature review process',
+                link: 'https://docs.google.com/document/u/0/d/1SwHCjFkJlHNHBH848Ey9lARpH9e3b75tqnTFnqZrGac/edit'
+            },
+            {
+                id: 'task24',
+                name: 'Evaluating GenAI Images',
+                category: 'Critique AI',
+                type: 'Task Card',
+                duration: '1 hour',
+                audience: ['Teacher', 'Student'],
+                description: 'Create AI images and evaluate them for stereotypes and biases',
+                link: 'https://docs.google.com/document/d/1newdAI7kplwf7LiPFuwkjGMQPn9DOb5IuX5C022c7jc/edit'
+            },
+            {
+                id: 'task25',
+                name: 'Meta-prompting',
+                category: 'Use AI',
+                type: 'Task Card',
+                duration: '30 min',
+                audience: ['Student'],
+                description: 'Use a chatbot to design, refine, and optimize prompts',
+                link: 'https://docs.google.com/document/d/1chUWs6xPlJjm_yxLVZNmGauoISGgIcWwgV6JptEESyQ/edit'
+            },
+            {
+                id: 'task26',
+                name: 'DIY Agent with Zapier Agents',
+                category: 'Shape AI',
+                type: 'Task Card',
+                duration: '30 min - 1 hour',
+                audience: ['Student'],
+                description: 'Design an agent that handles birthdays for a teacher',
+                link: 'https://docs.google.com/document/d/19JD2DBldUBDQ0SqASOtA8_7q5tE5XlNrRU9Zitv2SCA/edit'
+            }
+        ];
 
         // Initialize demo data if not exists
         function initDemoData() {
@@ -1041,6 +1766,12 @@
                     break;
                 case 'collaborators':
                     loadCollaborators();
+                    break;
+                case 'task-cards':
+                    loadTaskCards();
+                    break;
+                case 'workshop-builder':
+                    loadWorkshopBuilder();
                     break;
             }
         }
@@ -1464,6 +2195,384 @@
             }
         }
 
+        // Task Cards Functions
+        function loadTaskCards() {
+            displayTaskCards(TASK_CARDS);
+        }
+
+        function displayTaskCards(cards) {
+            const grid = document.getElementById('task-cards-grid');
+            grid.innerHTML = cards.map(card => createTaskCardHTML(card)).join('');
+        }
+
+        function createTaskCardHTML(card) {
+            const categoryClass = `category-${card.category.toLowerCase().replace(/[^a-z]/g, '-')}`;
+            const audienceText = Array.isArray(card.audience) ? card.audience.join(', ') : card.audience;
+            
+            return `
+                <div class="task-card" onclick="showTaskDetail('${card.id}')">
+                    <div class="task-card-header">
+                        <div class="task-card-category ${categoryClass}">${card.category}</div>
+                    </div>
+                    <h3 class="task-card-title">${card.name}</h3>
+                    <div class="task-card-meta">
+                        <span class="tag">${card.type}</span>
+                        <span class="tag">${card.duration}</span>
+                        <span class="tag">${audienceText}</span>
+                    </div>
+                    <div class="task-card-description">${card.description}</div>
+                </div>
+            `;
+        }
+
+        function showTaskDetail(cardId) {
+            const card = TASK_CARDS.find(c => c.id === cardId);
+            if (!card) return;
+
+            const categoryClass = `category-${card.category.toLowerCase().replace(/[^a-z]/g, '-')}`;
+            const audienceText = Array.isArray(card.audience) ? card.audience.join(', ') : card.audience;
+            
+            document.getElementById('task-detail-title').textContent = card.name;
+            document.getElementById('task-detail-content').innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <span class="task-card-category ${categoryClass}">${card.category}</span>
+                </div>
+                <div style="margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <span class="tag">${card.type}</span>
+                    <span class="tag">${card.duration}</span>
+                    <span class="tag">${audienceText}</span>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <strong>Description:</strong><br>
+                    ${card.description}
+                </div>
+            `;
+            document.getElementById('task-detail-link').href = card.link;
+            showModal('task-detail-modal');
+            lucide.createIcons();
+        }
+
+        function filterTaskCards() {
+            const searchTerm = document.getElementById('task-search').value.toLowerCase();
+            const categoryFilter = document.getElementById('category-filter').value;
+            const audienceFilter = document.getElementById('audience-filter').value;
+            const typeFilter = document.getElementById('type-filter').value;
+
+            const filteredCards = TASK_CARDS.filter(card => {
+                const matchesSearch = card.name.toLowerCase().includes(searchTerm) || 
+                                    card.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || card.category === categoryFilter;
+                const matchesAudience = !audienceFilter || 
+                                      (Array.isArray(card.audience) ? card.audience.includes(audienceFilter) : card.audience === audienceFilter);
+                const matchesType = !typeFilter || card.type === typeFilter;
+
+                return matchesSearch && matchesCategory && matchesAudience && matchesType;
+            });
+
+            displayTaskCards(filteredCards);
+        }
+
+        // Workshop Builder Functions
+        let currentWorkshop = [];
+
+        function loadWorkshopBuilder() {
+            loadBuilderCards();
+            updateWorkshopDisplay();
+        }
+
+        function loadBuilderCards() {
+            const categoryFilter = document.getElementById('builder-category-filter').value;
+            let cards = TASK_CARDS;
+            
+            if (categoryFilter) {
+                cards = cards.filter(card => card.category === categoryFilter);
+            }
+
+            const panel = document.getElementById('builder-cards-panel');
+            panel.innerHTML = cards.map(card => createCompactCardHTML(card)).join('');
+        }
+
+        function createCompactCardHTML(card) {
+            const categoryClass = `category-${card.category.toLowerCase().replace(/[^a-z]/g, '-')}`;
+            return `
+                <div class="compact-task-card" draggable="true" data-card-id="${card.id}"
+                     ondragstart="handleCardDragStart(event)" ondragend="handleCardDragEnd(event)">
+                    <h4>${card.name}</h4>
+                    <div class="meta">
+                        <span class="task-card-category ${categoryClass}" style="padding: 0.125rem 0.25rem; font-size: 0.65rem;">${card.category}</span>
+                        <span>${card.duration}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function handleCardDragStart(event) {
+            event.dataTransfer.setData('text/plain', event.target.dataset.cardId);
+            event.target.classList.add('dragging');
+        }
+
+        function handleCardDragEnd(event) {
+            event.target.classList.remove('dragging');
+        }
+
+        function handleTimelineDragOver(event) {
+            event.preventDefault();
+            event.currentTarget.classList.add('drag-over');
+        }
+
+        function handleTimelineDragLeave(event) {
+            event.currentTarget.classList.remove('drag-over');
+        }
+
+        function handleTimelineDrop(event) {
+            event.preventDefault();
+            const cardId = event.dataTransfer.getData('text/plain');
+            const card = TASK_CARDS.find(c => c.id === cardId);
+            
+            if (card) {
+                // Add to workshop
+                currentWorkshop.push({
+                    ...card,
+                    workshopId: generateId()
+                });
+                updateWorkshopDisplay();
+            }
+            
+            event.currentTarget.classList.remove('drag-over');
+        }
+
+        function updateWorkshopDisplay() {
+            const timeline = document.getElementById('workshop-timeline');
+            const emptyState = document.getElementById('empty-timeline');
+            const summary = document.getElementById('workshop-summary');
+            const summaryContent = document.getElementById('workshop-summary-content');
+            const totalDuration = document.getElementById('workshop-total-duration');
+
+            if (currentWorkshop.length === 0) {
+                emptyState.style.display = 'flex';
+                summary.style.display = 'none';
+                timeline.innerHTML = '<div class="empty-timeline" id="empty-timeline"><div><div style="font-size: 2rem; margin-bottom: 0.5rem;">🔨</div><div>Drag task cards here to build your workshop</div><div style="font-size: 0.75rem; margin-top: 0.25rem;">Cards will stack vertically as a timeline</div></div></div>';
+                totalDuration.textContent = 'Total: 0 minutes';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            summary.style.display = 'block';
+
+            // Calculate total duration
+            let totalMinutes = 0;
+            currentWorkshop.forEach(item => {
+                const duration = extractDurationMinutes(item.duration);
+                totalMinutes += duration;
+            });
+
+            totalDuration.textContent = `Total: ${totalMinutes} minutes`;
+
+            // Update summary
+            const categories = [...new Set(currentWorkshop.map(item => item.category))];
+            summaryContent.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span><strong>Activities:</strong> ${currentWorkshop.length}</span>
+                    <span><strong>Duration:</strong> ${totalMinutes} minutes</span>
+                </div>
+                <div><strong>Categories:</strong> ${categories.join(', ')}</div>
+            `;
+
+            // Update timeline
+            timeline.innerHTML = currentWorkshop.map((item, index) => {
+                const categoryClass = `category-${item.category.toLowerCase().replace(/[^a-z]/g, '-')}`;
+                return `
+                    <div class="timeline-item" draggable="true" data-index="${index}"
+                         ondragstart="handleTimelineItemDragStart(event)" ondragend="handleTimelineItemDragEnd(event)"
+                         ondragover="handleTimelineItemDragOver(event)" ondrop="handleTimelineItemDrop(event)">
+                        <button class="remove-btn" onclick="removeFromWorkshop(${index})" title="Remove">×</button>
+                        <div class="timeline-duration">${item.duration}</div>
+                        <h4 style="margin-bottom: 0.5rem;">${item.name}</h4>
+                        <div style="margin-bottom: 0.5rem;">
+                            <span class="task-card-category ${categoryClass}" style="font-size: 0.75rem;">${item.category}</span>
+                        </div>
+                        <div style="font-size: 0.875rem; color: #64748b;">${item.description}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function extractDurationMinutes(duration) {
+            if (duration === 'N/A') return 0;
+            
+            const matches = duration.match(/(\d+)\s*min/);
+            if (matches) {
+                return parseInt(matches[1]);
+            }
+            
+            // Handle ranges like "30 min - 1 hour"
+            const rangeMatch = duration.match(/(\d+)\s*min\s*-\s*(\d+)\s*hour/);
+            if (rangeMatch) {
+                const minMinutes = parseInt(rangeMatch[1]);
+                const maxMinutes = parseInt(rangeMatch[2]) * 60;
+                return Math.round((minMinutes + maxMinutes) / 2); // Average
+            }
+            
+            // Handle hour ranges
+            const hourMatch = duration.match(/(\d+)-(\d+)\s*hour/);
+            if (hourMatch) {
+                const minHours = parseInt(hourMatch[1]);
+                const maxHours = parseInt(hourMatch[2]);
+                return ((minHours + maxHours) / 2) * 60; // Average in minutes
+            }
+            
+            // Handle single hour
+            const singleHourMatch = duration.match(/(\d+)\s*hour/);
+            if (singleHourMatch) {
+                return parseInt(singleHourMatch[1]) * 60;
+            }
+            
+            return 30; // Default fallback
+        }
+
+        function removeFromWorkshop(index) {
+            currentWorkshop.splice(index, 1);
+            updateWorkshopDisplay();
+        }
+
+        function handleTimelineItemDragStart(event) {
+            event.dataTransfer.setData('text/plain', event.target.dataset.index);
+            event.target.style.opacity = '0.5';
+        }
+
+        function handleTimelineItemDragEnd(event) {
+            event.target.style.opacity = '1';
+        }
+
+        function handleTimelineItemDragOver(event) {
+            event.preventDefault();
+        }
+
+        function handleTimelineItemDrop(event) {
+            event.preventDefault();
+            const dragIndex = parseInt(event.dataTransfer.getData('text/plain'));
+            const dropIndex = parseInt(event.target.closest('.timeline-item').dataset.index);
+            
+            if (dragIndex !== dropIndex) {
+                // Reorder items
+                const draggedItem = currentWorkshop[dragIndex];
+                currentWorkshop.splice(dragIndex, 1);
+                currentWorkshop.splice(dropIndex, 0, draggedItem);
+                updateWorkshopDisplay();
+            }
+        }
+
+        function clearWorkshop() {
+            if (currentWorkshop.length === 0) return;
+            
+            if (confirm('Are you sure you want to clear the entire workshop?')) {
+                currentWorkshop = [];
+                updateWorkshopDisplay();
+            }
+        }
+
+        function saveWorkshop() {
+            if (currentWorkshop.length === 0) {
+                alert('Please add some activities to your workshop first.');
+                return;
+            }
+            showModal('save-workshop-modal');
+        }
+
+        function loadWorkshop() {
+            const workshops = getData(STORAGE_KEYS.workshops);
+            if (workshops.length === 0) {
+                alert('No saved workshops found.');
+                return;
+            }
+
+            const workshopName = prompt(`Available workshops:\n${workshops.map((w, i) => `${i + 1}. ${w.name}`).join('\n')}\n\nEnter workshop number to load:`);
+            const index = parseInt(workshopName) - 1;
+            
+            if (index >= 0 && index < workshops.length) {
+                currentWorkshop = [...workshops[index].activities];
+                updateWorkshopDisplay();
+            }
+        }
+
+        function exportWorkshop() {
+            if (currentWorkshop.length === 0) {
+                alert('Please add some activities to your workshop first.');
+                return;
+            }
+
+            let totalMinutes = 0;
+            currentWorkshop.forEach(item => {
+                totalMinutes += extractDurationMinutes(item.duration);
+            });
+
+            const html = `
+                <html>
+                <head>
+                    <title>Workshop Plan</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+                        .activity { border: 1px solid #ccc; margin-bottom: 15px; padding: 15px; border-radius: 5px; }
+                        .duration { background: #0ea5e9; color: white; padding: 5px 10px; border-radius: 3px; display: inline-block; margin-bottom: 10px; }
+                        .category { background: #f0f0f0; padding: 3px 8px; border-radius: 3px; font-size: 12px; }
+                        h1 { color: #1e3a5f; }
+                        .summary { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Workshop Plan</h1>
+                    <div class="summary">
+                        <strong>Total Duration:</strong> ${totalMinutes} minutes<br>
+                        <strong>Total Activities:</strong> ${currentWorkshop.length}<br>
+                        <strong>Generated:</strong> ${new Date().toLocaleDateString()}
+                    </div>
+                    ${currentWorkshop.map((activity, i) => `
+                        <div class="activity">
+                            <div class="duration">${activity.duration}</div>
+                            <h3>${activity.name}</h3>
+                            <div style="margin-bottom: 10px;">
+                                <span class="category">${activity.category}</span>
+                                <span class="category">${activity.type}</span>
+                            </div>
+                            <p>${activity.description}</p>
+                            <p><strong>Resource:</strong> <a href="${activity.link}" target="_blank">Open Document</a></p>
+                        </div>
+                    `).join('')}
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob([html], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `workshop-plan-${new Date().toISOString().split('T')[0]}.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Save workshop form handler
+        document.getElementById('save-workshop-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const workshops = getData(STORAGE_KEYS.workshops);
+            
+            const workshop = {
+                id: generateId(),
+                name: formData.get('name'),
+                audience: formData.get('audience'),
+                description: formData.get('description'),
+                activities: [...currentWorkshop],
+                totalMinutes: currentWorkshop.reduce((total, item) => total + extractDurationMinutes(item.duration), 0),
+                created: new Date().toISOString()
+            };
+            
+            workshops.push(workshop);
+            setData(STORAGE_KEYS.workshops, workshops);
+            hideModal('save-workshop-modal');
+            alert(`Workshop "${workshop.name}" saved successfully!`);
+        });
+
         // Form handlers
         document.getElementById('template-form').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -1640,6 +2749,34 @@
                     this.style.display = 'none';
                 }
             });
+        });
+
+        // Task cards filter event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners for task cards filters
+            setTimeout(() => {
+                const taskSearch = document.getElementById('task-search');
+                const categoryFilter = document.getElementById('category-filter');
+                const audienceFilter = document.getElementById('audience-filter');
+                const typeFilter = document.getElementById('type-filter');
+                const builderCategoryFilter = document.getElementById('builder-category-filter');
+                
+                if (taskSearch) {
+                    taskSearch.addEventListener('input', filterTaskCards);
+                }
+                if (categoryFilter) {
+                    categoryFilter.addEventListener('change', filterTaskCards);
+                }
+                if (audienceFilter) {
+                    audienceFilter.addEventListener('change', filterTaskCards);
+                }
+                if (typeFilter) {
+                    typeFilter.addEventListener('change', filterTaskCards);
+                }
+                if (builderCategoryFilter) {
+                    builderCategoryFilter.addEventListener('change', loadBuilderCards);
+                }
+            }, 100);
         });
 
         // Initialize app
