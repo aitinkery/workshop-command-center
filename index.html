@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop Command Center - AI Tinkery</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background-color: #1e3a5f;
+            color: white;
+            padding: 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: #0ea5e9;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            width: 100%;
+            text-align: left;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(14, 165, 233, 0.1);
+            color: #0ea5e9;
+        }
+
+        .nav-item.active {
+            background-color: #0ea5e9;
+            color: white;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h2 {
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #64748b;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0ea5e9;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background-color: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #0284c7;
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        .btn-warning {
+            background-color: #f59e0b;
+        }
+
+        .btn-warning:hover {
+            background-color: #d97706;
+        }
+
+        .btn-danger {
+            background-color: #ef4444;
+        }
+
+        .btn-danger:hover {
+            background-color: #dc2626;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            background-color: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h3 {
+            margin-bottom: 1rem;
+            color: #1e3a5f;
+        }
+
+        /* Activity List */
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #0ea5e9;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            margin: 0.125rem;
+        }
+
+        /* Table */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table th {
+            background-color: #f8fafc;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Status badges */
+        .status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-planned {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .status-completed {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-cancelled {
+            background-color: #fecaca;
+            color: #991b1b;
+        }
+
+        /* Kanban */
+        .kanban {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .kanban-column {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .kanban-header {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #374151;
+        }
+
+        .kanban-task {
+            background: #f8fafc;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid #0ea5e9;
+        }
+
+        .kanban-task h4 {
+            margin-bottom: 0.25rem;
+            color: #1e293b;
+        }
+
+        .kanban-task p {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kanban {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h1><span>🤖</span>Workshop Command Center</h1>
+            <nav>
+                <button class="nav-item active" data-view="dashboard">
+                    <i data-lucide="home"></i>
+                    Dashboard
+                </button>
+                <button class="nav-item" data-view="templates">
+                    <i data-lucide="file-template"></i>
+                    Templates
+                </button>
+                <button class="nav-item" data-view="events">
+                    <i data-lucide="calendar"></i>
+                    Events
+                </button>
+                <button class="nav-item" data-view="feedback">
+                    <i data-lucide="bar-chart-3"></i>
+                    Survey & Feedback
+                </button>
+                <button class="nav-item" data-view="iterations">
+                    <i data-lucide="git-branch"></i>
+                    Iteration Tracker
+                </button>
+                <button class="nav-item" data-view="collaborators">
+                    <i data-lucide="users"></i>
+                    Collaborators
+                </button>
+                <button class="nav-item" data-view="settings">
+                    <i data-lucide="settings"></i>
+                    Settings
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main">
+            <!-- Dashboard -->
+            <div class="view active" id="dashboard">
+                <div class="header">
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's what's happening with your workshops.</p>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card stat-card">
+                        <div class="stat-number" id="total-workshops">12</div>
+                        <div class="stat-label">Total Workshops</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-number" id="upcoming-events">3</div>
+                        <div class="stat-label">Upcoming Events</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-number" id="avg-feedback">4.2</div>
+                        <div class="stat-label">Avg Feedback Score</div>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="stat-number" id="active-collaborators">2</div>
+                        <div class="stat-label">Active Collaborators</div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem; color: #1e3a5f;">Recent Activity</h3>
+                        <ul class="activity-list" id="recent-activity">
+                            <!-- Dynamic content -->
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem; color: #1e3a5f;">Quick Actions</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <button class="btn" onclick="showModal('template-modal')">
+                                <i data-lucide="plus"></i>
+                                New Template
+                            </button>
+                            <button class="btn btn-secondary" onclick="showModal('event-modal')">
+                                <i data-lucide="calendar-plus"></i>
+                                Schedule Event
+                            </button>
+                            <button class="btn btn-warning" onclick="switchView('feedback')">
+                                <i data-lucide="upload"></i>
+                                Upload Feedback
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Templates -->
+            <div class="view" id="templates">
+                <div class="header">
+                    <h2>Workshop Templates</h2>
+                    <p>Create and manage reusable workshop formats.</p>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn" onclick="showModal('template-modal')">
+                        <i data-lucide="plus"></i>
+                        New Template
+                    </button>
+                </div>
+
+                <div class="card-grid" id="templates-grid">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <!-- Events -->
+            <div class="view" id="events">
+                <div class="header">
+                    <h2>Workshop Events</h2>
+                    <p>Schedule and manage workshop sessions.</p>
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <button class="btn" onclick="showModal('event-modal')">
+                        <i data-lucide="calendar-plus"></i>
+                        Schedule Event
+                    </button>
+                </div>
+
+                <div class="card">
+                    <table class="table" id="events-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Workshop</th>
+                                <th>Organization</th>
+                                <th>Status</th>
+                                <th>Facilitator</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Feedback -->
+            <div class="view" id="feedback">
+                <div class="header">
+                    <h2>Survey & Feedback</h2>
+                    <p>Analyze workshop feedback and track improvements.</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <button class="btn" onclick="showModal('feedback-modal')">
+                        <i data-lucide="upload"></i>
+                        Upload Survey Data
+                    </button>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Overall Satisfaction</h3>
+                        <div class="chart-container">
+                            <canvas id="satisfaction-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Category Breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Improvement Recommendations</h3>
+                    <div id="recommendations">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Iterations -->
+            <div class="view" id="iterations">
+                <div class="header">
+                    <h2>Iteration Tracker</h2>
+                    <p>Track template versions and improvements over time.</p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Template Evolution</h3>
+                    <div class="chart-container">
+                        <canvas id="iterations-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Improvement Log</h3>
+                    <div id="improvement-log">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collaborators -->
+            <div class="view" id="collaborators">
+                <div class="header">
+                    <h2>Collaborators</h2>
+                    <p>Manage your team and track tasks.</p>
+                </div>
+
+                <div style="margin-bottom: 2rem;">
+                    <button class="btn" onclick="showModal('collaborator-modal')">
+                        <i data-lucide="user-plus"></i>
+                        Add Collaborator
+                    </button>
+                    <button class="btn btn-secondary" onclick="showModal('task-modal')">
+                        <i data-lucide="plus"></i>
+                        Add Task
+                    </button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;">
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Team Members</h3>
+                        <div id="collaborators-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Task Board</h3>
+                        <div class="kanban" id="task-board">
+                            <div class="kanban-column">
+                                <div class="kanban-header">To Do</div>
+                                <div id="tasks-todo"></div>
+                            </div>
+                            <div class="kanban-column">
+                                <div class="kanban-header">In Progress</div>
+                                <div id="tasks-progress"></div>
+                            </div>
+                            <div class="kanban-column">
+                                <div class="kanban-header">Done</div>
+                                <div id="tasks-done"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="view" id="settings">
+                <div class="header">
+                    <h2>Settings</h2>
+                    <p>Export and import your data.</p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1rem;">Data Management</h3>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn" onclick="exportData()">
+                            <i data-lucide="download"></i>
+                            Export Data
+                        </button>
+                        <input type="file" id="import-file" accept=".json" style="display: none;" onchange="importData()">
+                        <button class="btn btn-secondary" onclick="document.getElementById('import-file').click()">
+                            <i data-lucide="upload"></i>
+                            Import Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="template-modal">
+        <div class="modal">
+            <h3>Create/Edit Template</h3>
+            <form id="template-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" class="form-input" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-input" name="description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Duration (minutes)</label>
+                    <input type="number" class="form-input" name="duration" required>
+                </div>
+                <div class="form-group">
+                    <label>Target Audience</label>
+                    <input type="text" class="form-input" name="audience">
+                </div>
+                <div class="form-group">
+                    <label>Session Flow (one activity per line, format: "20min Activity Name")</label>
+                    <textarea class="form-input" name="flow" placeholder="20min Thought Partner&#10;20min Design Partner&#10;20min Prototype Builder"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>AI Tools Used</label>
+                    <input type="text" class="form-input" name="tools" placeholder="Claude, Flora, Replit">
+                </div>
+                <div class="form-group">
+                    <label>Materials Needed</label>
+                    <textarea class="form-input" name="materials"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Learning Objectives</label>
+                    <textarea class="form-input" name="objectives"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Save Template</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('template-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="event-modal">
+        <div class="modal">
+            <h3>Schedule Event</h3>
+            <form id="event-form">
+                <div class="form-group">
+                    <label>Template</label>
+                    <select class="form-input" name="templateId" id="event-template-select" required>
+                        <option value="">Select a template</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" class="form-input" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Time</label>
+                    <input type="time" class="form-input" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" class="form-input" name="location">
+                </div>
+                <div class="form-group">
+                    <label>Organization</label>
+                    <input type="text" class="form-input" name="organization" required>
+                </div>
+                <div class="form-group">
+                    <label>Expected Attendees</label>
+                    <input type="number" class="form-input" name="attendees">
+                </div>
+                <div class="form-group">
+                    <label>Facilitator</label>
+                    <select class="form-input" name="facilitator" id="event-facilitator-select">
+                        <option value="">Select a facilitator</option>
+                    </select>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Schedule Event</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('event-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="feedback-modal">
+        <div class="modal">
+            <h3>Upload Survey Data</h3>
+            <form id="feedback-form">
+                <div class="form-group">
+                    <label>Event</label>
+                    <select class="form-input" name="eventId" id="feedback-event-select" required>
+                        <option value="">Select an event</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>CSV File</label>
+                    <input type="file" class="form-input" name="csvFile" accept=".csv">
+                    <small style="color: #64748b;">Expected columns: overall, content, delivery, materials, would_recommend</small>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Upload Data</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('feedback-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="collaborator-modal">
+        <div class="modal">
+            <h3>Add Collaborator</h3>
+            <form id="collaborator-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" class="form-input" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" class="form-input" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Role</label>
+                    <input type="text" class="form-input" name="role" placeholder="Facilitator, Mentor, Designer">
+                </div>
+                <div class="form-group">
+                    <label>Organization</label>
+                    <input type="text" class="form-input" name="organization">
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Add Collaborator</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('collaborator-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal">
+            <h3>Add Task</h3>
+            <form id="task-form">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" class="form-input" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label>Assignee</label>
+                    <select class="form-input" name="assignee" id="task-assignee-select">
+                        <option value="">Select assignee</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Deadline</label>
+                    <input type="date" class="form-input" name="deadline">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-input" name="description"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn">Add Task</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideModal('task-modal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Data storage keys
+        const STORAGE_KEYS = {
+            templates: 'wcc_templates',
+            events: 'wcc_events',
+            feedback: 'wcc_feedback',
+            collaborators: 'wcc_collaborators',
+            tasks: 'wcc_tasks',
+            iterations: 'wcc_iterations'
+        };
+
+        // Initialize demo data if not exists
+        function initDemoData() {
+            if (!localStorage.getItem(STORAGE_KEYS.templates)) {
+                const demoTemplates = [
+                    {
+                        id: 'template1',
+                        title: 'Unboxing AI',
+                        description: 'Interactive workshop exploring AI tools through hands-on experimentation',
+                        duration: 60,
+                        audience: 'High school students',
+                        flow: ['20min Thought Partner Activity', '20min Design Partner Session', '20min Prototype Builder Workshop'],
+                        tools: ['Claude', 'Flora', 'Replit'],
+                        materials: 'Laptops, worksheets, AI tool accounts',
+                        objectives: 'Understand AI capabilities, hands-on experience with AI tools, design thinking with AI',
+                        version: 1,
+                        created: new Date().toISOString()
+                    },
+                    {
+                        id: 'template2',
+                        title: 'Designing AI-Integrated Classrooms',
+                        description: 'Professional development for teachers on integrating AI tools in education',
+                        duration: 120,
+                        audience: 'Teachers and educators',
+                        flow: ['30min AI Overview & Ethics', '45min Tool Exploration', '30min Lesson Planning', '15min Q&A'],
+                        tools: ['ChatGPT', 'Grammarly', 'Quizlet AI'],
+                        materials: 'Lesson plan templates, AI ethics guidelines, computer access',
+                        objectives: 'Understand AI in education, create AI-enhanced lessons, address ethical concerns',
+                        version: 1,
+                        created: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.templates, JSON.stringify(demoTemplates));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.collaborators)) {
+                const demoCollaborators = [
+                    {
+                        id: 'collab1',
+                        name: 'Sarah Chen',
+                        email: 'sarah@aitinkery.com',
+                        role: 'Senior Facilitator',
+                        organization: 'AI Tinkery'
+                    },
+                    {
+                        id: 'collab2',
+                        name: 'Marcus Rodriguez',
+                        email: 'marcus@example.org',
+                        role: 'Education Specialist',
+                        organization: 'Chicago Public Schools'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.collaborators, JSON.stringify(demoCollaborators));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.events)) {
+                const demoEvents = [
+                    {
+                        id: 'event1',
+                        templateId: 'template1',
+                        date: '2024-04-15',
+                        time: '14:00',
+                        location: 'HackBAC Lab',
+                        organization: 'HackBAC',
+                        attendees: 25,
+                        facilitator: 'Sarah Chen',
+                        status: 'completed'
+                    },
+                    {
+                        id: 'event2',
+                        templateId: 'template2',
+                        date: '2024-04-18',
+                        time: '09:00',
+                        location: 'Lincoln High School',
+                        organization: 'Chicago Public Schools',
+                        attendees: 30,
+                        facilitator: 'Marcus Rodriguez',
+                        status: 'completed'
+                    },
+                    {
+                        id: 'event3',
+                        templateId: 'template1',
+                        date: '2024-04-22',
+                        time: '13:30',
+                        location: 'Crystal Springs Campus',
+                        organization: 'Crystal Springs Uplands School',
+                        attendees: 20,
+                        facilitator: 'Sarah Chen',
+                        status: 'planned'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(demoEvents));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.feedback)) {
+                const demoFeedback = [
+                    {
+                        id: 'feedback1',
+                        eventId: 'event1',
+                        responses: [
+                            { overall: 5, content: 5, delivery: 4, materials: 5, would_recommend: 5 },
+                            { overall: 4, content: 4, delivery: 5, materials: 4, would_recommend: 4 },
+                            { overall: 5, content: 5, delivery: 5, materials: 5, would_recommend: 5 },
+                            { overall: 4, content: 4, delivery: 4, materials: 3, would_recommend: 4 },
+                            { overall: 3, content: 3, delivery: 4, materials: 3, would_recommend: 3 }
+                        ]
+                    },
+                    {
+                        id: 'feedback2',
+                        eventId: 'event2',
+                        responses: [
+                            { overall: 4, content: 4, delivery: 4, materials: 4, would_recommend: 4 },
+                            { overall: 5, content: 5, delivery: 5, materials: 4, would_recommend: 5 },
+                            { overall: 4, content: 4, delivery: 3, materials: 4, would_recommend: 4 },
+                            { overall: 3, content: 3, delivery: 3, materials: 3, would_recommend: 3 }
+                        ]
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.feedback, JSON.stringify(demoFeedback));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.tasks)) {
+                const demoTasks = [
+                    {
+                        id: 'task1',
+                        title: 'Review Crystal Springs data by 4/22',
+                        assignee: 'Sarah Chen',
+                        deadline: '2024-04-22',
+                        description: 'Analyze feedback from Crystal Springs workshop and prepare improvement recommendations',
+                        status: 'todo'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.tasks, JSON.stringify(demoTasks));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.iterations)) {
+                const demoIterations = [
+                    {
+                        id: 'iter1',
+                        templateId: 'template1',
+                        version: 1,
+                        changes: 'Initial version',
+                        date: '2024-03-15',
+                        notes: 'Created base Unboxing AI format'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.iterations, JSON.stringify(demoIterations));
+            }
+        }
+
+        // Data management functions
+        function getData(key) {
+            return JSON.parse(localStorage.getItem(key) || '[]');
+        }
+
+        function setData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+
+        function generateId() {
+            return 'id_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Navigation
+        function switchView(viewName) {
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-view="${viewName}"]`).classList.add('active');
+
+            // Update views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewName).classList.add('active');
+
+            // Load view-specific data
+            switch (viewName) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'templates':
+                    loadTemplates();
+                    break;
+                case 'events':
+                    loadEvents();
+                    break;
+                case 'feedback':
+                    loadFeedback();
+                    break;
+                case 'iterations':
+                    loadIterations();
+                    break;
+                case 'collaborators':
+                    loadCollaborators();
+                    break;
+            }
+        }
+
+        // Modal management
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            
+            // Populate dropdowns when showing modals
+            if (modalId === 'event-modal') {
+                populateTemplateSelect();
+                populateCollaboratorSelect('event-facilitator-select');
+            } else if (modalId === 'feedback-modal') {
+                populateEventSelect();
+            } else if (modalId === 'task-modal') {
+                populateCollaboratorSelect('task-assignee-select');
+            }
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            // Reset form
+            const form = document.querySelector(`#${modalId} form`);
+            if (form) form.reset();
+        }
+
+        // Dashboard functions
+        function loadDashboard() {
+            const templates = getData(STORAGE_KEYS.templates);
+            const events = getData(STORAGE_KEYS.events);
+            const feedback = getData(STORAGE_KEYS.feedback);
+            const collaborators = getData(STORAGE_KEYS.collaborators);
+
+            // Update stats
+            document.getElementById('total-workshops').textContent = events.length;
+            document.getElementById('upcoming-events').textContent = events.filter(e => e.status === 'planned').length;
+            
+            // Calculate average feedback
+            let totalScore = 0, totalResponses = 0;
+            feedback.forEach(f => {
+                f.responses.forEach(r => {
+                    totalScore += r.overall;
+                    totalResponses++;
+                });
+            });
+            const avgScore = totalResponses > 0 ? (totalScore / totalResponses).toFixed(1) : 'N/A';
+            document.getElementById('avg-feedback').textContent = avgScore;
+            
+            document.getElementById('active-collaborators').textContent = collaborators.length;
+
+            // Load recent activity
+            loadRecentActivity();
+        }
+
+        function loadRecentActivity() {
+            const events = getData(STORAGE_KEYS.events);
+            const activityList = document.getElementById('recent-activity');
+            
+            const recentEvents = events
+                .sort((a, b) => new Date(b.date) - new Date(a.date))
+                .slice(0, 5);
+
+            activityList.innerHTML = recentEvents.map(event => {
+                const template = getData(STORAGE_KEYS.templates).find(t => t.id === event.templateId);
+                return `
+                    <li class="activity-item">
+                        <div class="activity-icon">
+                            <i data-lucide="calendar"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 500;">${template ? template.title : 'Unknown Template'}</div>
+                            <div style="font-size: 0.875rem; color: #64748b;">${event.organization} • ${event.date}</div>
+                        </div>
+                    </li>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Templates functions
+        function loadTemplates() {
+            const templates = getData(STORAGE_KEYS.templates);
+            const grid = document.getElementById('templates-grid');
+
+            grid.innerHTML = templates.map(template => `
+                <div class="card">
+                    <h3 style="margin-bottom: 0.5rem; color: #1e3a5f;">${template.title}</h3>
+                    <p style="color: #64748b; margin-bottom: 1rem;">${template.description}</p>
+                    <div style="margin-bottom: 1rem;">
+                        <span class="tag">${template.duration} minutes</span>
+                        <span class="tag">${template.audience}</span>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Flow:</strong>
+                        <ul style="margin-top: 0.5rem;">
+                            ${template.flow.map(step => `<li>${step}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong>Tools:</strong> ${Array.isArray(template.tools) ? template.tools.join(', ') : template.tools}
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn" onclick="cloneTemplate('${template.id}')">Clone</button>
+                        <button class="btn btn-secondary" onclick="editTemplate('${template.id}')">Edit</button>
+                        <button class="btn btn-danger" onclick="deleteTemplate('${template.id}')">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function cloneTemplate(id) {
+            const templates = getData(STORAGE_KEYS.templates);
+            const template = templates.find(t => t.id === id);
+            if (template) {
+                const newTemplate = {
+                    ...template,
+                    id: generateId(),
+                    title: template.title + ' (Copy)',
+                    version: 1,
+                    created: new Date().toISOString()
+                };
+                templates.push(newTemplate);
+                setData(STORAGE_KEYS.templates, templates);
+                loadTemplates();
+            }
+        }
+
+        function editTemplate(id) {
+            const templates = getData(STORAGE_KEYS.templates);
+            const template = templates.find(t => t.id === id);
+            if (template) {
+                // Populate form with template data
+                const form = document.getElementById('template-form');
+                form.title.value = template.title;
+                form.description.value = template.description;
+                form.duration.value = template.duration;
+                form.audience.value = template.audience;
+                form.flow.value = Array.isArray(template.flow) ? template.flow.join('\n') : template.flow;
+                form.tools.value = Array.isArray(template.tools) ? template.tools.join(', ') : template.tools;
+                form.materials.value = template.materials;
+                form.objectives.value = template.objectives;
+                
+                // Set edit mode
+                form.setAttribute('data-edit-id', id);
+                showModal('template-modal');
+            }
+        }
+
+        function deleteTemplate(id) {
+            if (confirm('Are you sure you want to delete this template?')) {
+                const templates = getData(STORAGE_KEYS.templates);
+                const filtered = templates.filter(t => t.id !== id);
+                setData(STORAGE_KEYS.templates, filtered);
+                loadTemplates();
+            }
+        }
+
+        // Events functions
+        function loadEvents() {
+            const events = getData(STORAGE_KEYS.events);
+            const templates = getData(STORAGE_KEYS.templates);
+            const tbody = document.querySelector('#events-table tbody');
+
+            tbody.innerHTML = events.map(event => {
+                const template = templates.find(t => t.id === event.templateId);
+                return `
+                    <tr>
+                        <td>${event.date} ${event.time}</td>
+                        <td>${template ? template.title : 'Unknown'}</td>
+                        <td>${event.organization}</td>
+                        <td><span class="status status-${event.status}">${event.status}</span></td>
+                        <td>${event.facilitator}</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="editEvent('${event.id}')">Edit</button>
+                            <button class="btn btn-danger" onclick="deleteEvent('${event.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function editEvent(id) {
+            // Similar to editTemplate but for events
+            // Implementation would populate event form
+        }
+
+        function deleteEvent(id) {
+            if (confirm('Are you sure you want to delete this event?')) {
+                const events = getData(STORAGE_KEYS.events);
+                const filtered = events.filter(e => e.id !== id);
+                setData(STORAGE_KEYS.events, filtered);
+                loadEvents();
+            }
+        }
+
+        // Feedback functions
+        function loadFeedback() {
+            const feedback = getData(STORAGE_KEYS.feedback);
+            
+            // Load satisfaction chart
+            loadSatisfactionChart();
+            
+            // Load category chart
+            loadCategoryChart();
+            
+            // Load recommendations
+            loadRecommendations();
+        }
+
+        function loadSatisfactionChart() {
+            const feedback = getData(STORAGE_KEYS.feedback);
+            const ctx = document.getElementById('satisfaction-chart').getContext('2d');
+            
+            // Calculate satisfaction distribution
+            const scores = { '1': 0, '2': 0, '3': 0, '4': 0, '5': 0 };
+            feedback.forEach(f => {
+                f.responses.forEach(r => {
+                    scores[r.overall.toString()]++;
+                });
+            });
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1 Star', '2 Stars', '3 Stars', '4 Stars', '5 Stars'],
+                    datasets: [{
+                        label: 'Response Count',
+                        data: Object.values(scores),
+                        backgroundColor: '#0ea5e9',
+                        borderColor: '#0284c7',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+
+        function loadCategoryChart() {
+            const feedback = getData(STORAGE_KEYS.feedback);
+            const ctx = document.getElementById('category-chart').getContext('2d');
+            
+            // Calculate category averages
+            const categories = ['content', 'delivery', 'materials', 'would_recommend'];
+            const averages = categories.map(cat => {
+                let total = 0, count = 0;
+                feedback.forEach(f => {
+                    f.responses.forEach(r => {
+                        total += r[cat];
+                        count++;
+                    });
+                });
+                return count > 0 ? total / count : 0;
+            });
+
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Content Quality', 'Delivery', 'Materials', 'Would Recommend'],
+                    datasets: [{
+                        label: 'Average Score',
+                        data: averages,
+                        backgroundColor: 'rgba(14, 165, 233, 0.2)',
+                        borderColor: '#0ea5e9',
+                        pointBackgroundColor: '#0ea5e9'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            min: 0,
+                            max: 5
+                        }
+                    }
+                }
+            });
+        }
+
+        function loadRecommendations() {
+            const feedback = getData(STORAGE_KEYS.feedback);
+            const recommendations = document.getElementById('recommendations');
+            
+            // Simple rule-based recommendations
+            let recs = [];
+            
+            feedback.forEach(f => {
+                const avgScores = {
+                    content: 0, delivery: 0, materials: 0, overall: 0
+                };
+                
+                f.responses.forEach(r => {
+                    Object.keys(avgScores).forEach(key => {
+                        avgScores[key] += r[key] || 0;
+                    });
+                });
+                
+                Object.keys(avgScores).forEach(key => {
+                    avgScores[key] /= f.responses.length;
+                });
+                
+                if (avgScores.content < 4) {
+                    recs.push('📝 Consider revising content structure for better engagement');
+                }
+                if (avgScores.delivery < 4) {
+                    recs.push('🎤 Focus on presentation skills and interactive elements');
+                }
+                if (avgScores.materials < 4) {
+                    recs.push('📚 Update or improve workshop materials and resources');
+                }
+            });
+            
+            // Remove duplicates
+            recs = [...new Set(recs)];
+            
+            recommendations.innerHTML = recs.length > 0 
+                ? recs.map(rec => `<div style="padding: 0.75rem; background: #fef3c7; border-left: 4px solid #f59e0b; margin-bottom: 0.5rem;">${rec}</div>`).join('')
+                : '<p style="color: #64748b;">No specific recommendations at this time. Keep up the great work! 🎉</p>';
+        }
+
+        // Iterations functions
+        function loadIterations() {
+            const iterations = getData(STORAGE_KEYS.iterations);
+            const templates = getData(STORAGE_KEYS.templates);
+            
+            // Load iterations chart
+            loadIterationsChart();
+            
+            // Load improvement log
+            loadImprovementLog();
+        }
+
+        function loadIterationsChart() {
+            // Implementation for iterations trend chart
+            const ctx = document.getElementById('iterations-chart').getContext('2d');
+            
+            // Sample data for demo
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Version 1', 'Version 2', 'Version 3'],
+                    datasets: [{
+                        label: 'Satisfaction Score',
+                        data: [3.8, 4.2, 4.5],
+                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                        borderColor: '#0ea5e9',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        }
+
+        function loadImprovementLog() {
+            const iterations = getData(STORAGE_KEYS.iterations);
+            const log = document.getElementById('improvement-log');
+            
+            log.innerHTML = iterations.map(iter => `
+                <div style="border-left: 3px solid #0ea5e9; padding-left: 1rem; margin-bottom: 1rem;">
+                    <div style="font-weight: 600;">${iter.date} - Version ${iter.version}</div>
+                    <div style="color: #64748b; margin: 0.25rem 0;">${iter.changes}</div>
+                    <div style="font-size: 0.875rem;">${iter.notes}</div>
+                </div>
+            `).join('') || '<p style="color: #64748b;">No iterations logged yet.</p>';
+        }
+
+        // Collaborators functions
+        function loadCollaborators() {
+            const collaborators = getData(STORAGE_KEYS.collaborators);
+            const tasks = getData(STORAGE_KEYS.tasks);
+            
+            // Load collaborators list
+            const list = document.getElementById('collaborators-list');
+            list.innerHTML = collaborators.map(collab => `
+                <div style="padding: 1rem; border-bottom: 1px solid #e2e8f0;">
+                    <div style="font-weight: 600;">${collab.name}</div>
+                    <div style="color: #64748b; font-size: 0.875rem;">${collab.role} • ${collab.organization}</div>
+                    <div style="color: #64748b; font-size: 0.875rem;">${collab.email}</div>
+                </div>
+            `).join('');
+            
+            // Load task board
+            loadTaskBoard();
+        }
+
+        function loadTaskBoard() {
+            const tasks = getData(STORAGE_KEYS.tasks);
+            
+            ['todo', 'progress', 'done'].forEach(status => {
+                const container = document.getElementById(`tasks-${status}`);
+                const statusTasks = tasks.filter(t => t.status === status);
+                
+                container.innerHTML = statusTasks.map(task => `
+                    <div class="kanban-task">
+                        <h4>${task.title}</h4>
+                        <p>Assigned to: ${task.assignee}</p>
+                        ${task.deadline ? `<p>Due: ${task.deadline}</p>` : ''}
+                        <div style="margin-top: 0.5rem;">
+                            <button class="btn" onclick="moveTask('${task.id}', 'progress')" ${status === 'progress' ? 'style="display:none"' : ''}>Start</button>
+                            <button class="btn btn-warning" onclick="moveTask('${task.id}', 'done')" ${status === 'done' ? 'style="display:none"' : ''}>Complete</button>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        function moveTask(taskId, newStatus) {
+            const tasks = getData(STORAGE_KEYS.tasks);
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = newStatus;
+                setData(STORAGE_KEYS.tasks, tasks);
+                loadTaskBoard();
+            }
+        }
+
+        // Form handlers
+        document.getElementById('template-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const templates = getData(STORAGE_KEYS.templates);
+            
+            const template = {
+                id: e.target.getAttribute('data-edit-id') || generateId(),
+                title: formData.get('title'),
+                description: formData.get('description'),
+                duration: parseInt(formData.get('duration')),
+                audience: formData.get('audience'),
+                flow: formData.get('flow').split('\n').filter(s => s.trim()),
+                tools: formData.get('tools').split(',').map(s => s.trim()),
+                materials: formData.get('materials'),
+                objectives: formData.get('objectives'),
+                version: 1,
+                created: new Date().toISOString()
+            };
+            
+            if (e.target.getAttribute('data-edit-id')) {
+                // Update existing
+                const index = templates.findIndex(t => t.id === template.id);
+                templates[index] = template;
+                e.target.removeAttribute('data-edit-id');
+            } else {
+                // Add new
+                templates.push(template);
+            }
+            
+            setData(STORAGE_KEYS.templates, templates);
+            hideModal('template-modal');
+            loadTemplates();
+        });
+
+        document.getElementById('event-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const events = getData(STORAGE_KEYS.events);
+            
+            const event = {
+                id: generateId(),
+                templateId: formData.get('templateId'),
+                date: formData.get('date'),
+                time: formData.get('time'),
+                location: formData.get('location'),
+                organization: formData.get('organization'),
+                attendees: parseInt(formData.get('attendees')),
+                facilitator: formData.get('facilitator'),
+                status: 'planned'
+            };
+            
+            events.push(event);
+            setData(STORAGE_KEYS.events, events);
+            hideModal('event-modal');
+            loadEvents();
+        });
+
+        document.getElementById('collaborator-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const collaborators = getData(STORAGE_KEYS.collaborators);
+            
+            const collaborator = {
+                id: generateId(),
+                name: formData.get('name'),
+                email: formData.get('email'),
+                role: formData.get('role'),
+                organization: formData.get('organization')
+            };
+            
+            collaborators.push(collaborator);
+            setData(STORAGE_KEYS.collaborators, collaborators);
+            hideModal('collaborator-modal');
+            loadCollaborators();
+        });
+
+        document.getElementById('task-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const tasks = getData(STORAGE_KEYS.tasks);
+            
+            const task = {
+                id: generateId(),
+                title: formData.get('title'),
+                assignee: formData.get('assignee'),
+                deadline: formData.get('deadline'),
+                description: formData.get('description'),
+                status: 'todo'
+            };
+            
+            tasks.push(task);
+            setData(STORAGE_KEYS.tasks, tasks);
+            hideModal('task-modal');
+            loadCollaborators();
+        });
+
+        // Populate select options
+        function populateTemplateSelect() {
+            const templates = getData(STORAGE_KEYS.templates);
+            const select = document.getElementById('event-template-select');
+            select.innerHTML = '<option value="">Select a template</option>' +
+                templates.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
+        }
+
+        function populateCollaboratorSelect(selectId) {
+            const collaborators = getData(STORAGE_KEYS.collaborators);
+            const select = document.getElementById(selectId);
+            select.innerHTML = '<option value="">Select a person</option>' +
+                collaborators.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        }
+
+        function populateEventSelect() {
+            const events = getData(STORAGE_KEYS.events);
+            const templates = getData(STORAGE_KEYS.templates);
+            const select = document.getElementById('feedback-event-select');
+            
+            select.innerHTML = '<option value="">Select an event</option>' +
+                events.map(e => {
+                    const template = templates.find(t => t.id === e.templateId);
+                    return `<option value="${e.id}">${template ? template.title : 'Unknown'} - ${e.organization} (${e.date})</option>`;
+                }).join('');
+        }
+
+        // Data export/import
+        function exportData() {
+            const allData = {};
+            Object.values(STORAGE_KEYS).forEach(key => {
+                allData[key] = getData(key);
+            });
+            
+            const blob = new Blob([JSON.stringify(allData, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `workshop-data-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importData() {
+            const file = document.getElementById('import-file').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        Object.keys(data).forEach(key => {
+                            if (Object.values(STORAGE_KEYS).includes(key)) {
+                                setData(key, data[key]);
+                            }
+                        });
+                        alert('Data imported successfully!');
+                        location.reload();
+                    } catch (error) {
+                        alert('Error importing data: ' + error.message);
+                    }
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        // Event listeners
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                switchView(this.getAttribute('data-view'));
+            });
+        });
+
+        // Close modals when clicking overlay
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initDemoData();
+            loadDashboard();
+        });
+    </script>
+</body>
+</html>
